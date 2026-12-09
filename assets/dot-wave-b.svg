@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".14" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset=".82" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#fade)" stroke-width="14">
+    <path d="M-80 122 C180 169 360 17 620 106 S1060 171 1520 67"/>
+    <path d="M-80 144 C180 191 360 39 620 128 S1060 193 1520 89"/>
+    <path d="M-80 166 C180 213 360 61 620 150 S1060 215 1520 111"/>
+    <path d="M-80 188 C180 235 360 83 620 172 S1060 237 1520 133"/>
+    <path d="M-80 210 C180 257 360 105 620 194 S1060 259 1520 155"/>
+  </g>
+</svg>
