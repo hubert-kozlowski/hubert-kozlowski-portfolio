@@ -49,6 +49,22 @@ if ('IntersectionObserver' in window && sections.length) {
   sections.forEach((section) => observer.observe(section));
 }
 
+if ('IntersectionObserver' in window) {
+  const artElements = document.querySelectorAll('.dot-art');
+  const artObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle('dot-art-visible', entry.isIntersecting);
+    });
+  });
+  artElements.forEach((art) => artObserver.observe(art));
+
+  function updateArtVisibility() {
+    document.documentElement.classList.toggle('dot-art-hidden', document.hidden);
+  }
+  document.addEventListener('visibilitychange', updateArtVisibility);
+  updateArtVisibility();
+}
+
 function printPage() {
   window.print();
 }
