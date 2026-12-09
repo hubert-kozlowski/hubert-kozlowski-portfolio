@@ -18,7 +18,7 @@ No framework or build step is required.
 - `index.html` — semantic portfolio content and assignment section structure
 - `styles.css` — adaptive light/dark visual system, responsive editorial layout, reduced-motion handling and print/PDF styles
 - `script.js` — mobile navigation, active section highlighting and print preparation
-- `assets/` — CV, headshot and talk evidence images
+- `assets/` — CV, photos and dotted wave masks
 
 The page is readable with JavaScript disabled. Interactive behaviour is progressive enhancement rather than a requirement for accessing content.
 Decorative dotted artwork crossfades between patterns. It remains static without JavaScript or when reduced motion is requested, and pauses offscreen and when the page is hidden.
