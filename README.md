@@ -21,6 +21,7 @@ No framework or build step is required.
 - `assets/` — CV, headshot and talk evidence images
 
 The page is readable with JavaScript disabled. Interactive behaviour is progressive enhancement rather than a requirement for accessing content.
+Decorative dotted artwork stays still without JavaScript or when reduced motion is requested; its animation pauses offscreen and when the page is hidden.
 
 ## Keyboard navigation
 
@@ -31,15 +32,7 @@ The page is readable with JavaScript disabled. Interactive behaviour is progress
 
 ## Before submission
 
-The current site is a strong structured draft, but it is **not submission-ready** until the personal evidence below is added. Do not leave placeholder text in the final version.
-
-1. Review the drafted talk reflections for accuracy. Either add notes for **George F. Dierberger’s talk** or remove that incomplete evidence card before submission.
-2. Write the **Career Connect** reflection from your real experience.
-3. Add completion evidence for the **Library Skills Programme**.
-4. Add completion evidence for the **Assignment Toolkit**.
-5. Review every reflective section so the writing is accurate, specific and in your own voice.
-6. Add evidence images or screenshots only where they support the reflection and you have permission to use them.
-7. Print or save the site as a PDF and check that the archive copy is readable.
+See [CONTENT-TODO.md](CONTENT-TODO.md) for missing content and where to add it.
 
 ## Verification checklist
 
