@@ -80,12 +80,13 @@ body::before {
 .dot-art {
   position: absolute;
   z-index: -1;
-  top: 0;
-  right: 0;
-  width: min(20vw, 220px);
-  aspect-ratio: 1;
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(48px, 5vw, 72px);
   pointer-events: none;
-  opacity: 0.24;
+  opacity: 0.3;
+  --art-mask: url("assets/dot-wave-a.svg");
+  --art-mask-next: url("assets/dot-wave-b.svg");
 }
 .dot-art::before, .dot-art::after {
   content: "";
@@ -95,6 +96,10 @@ body::before {
   background-size: 11px 11px;
   -webkit-mask-image: var(--art-mask);
   mask-image: var(--art-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
   animation: dot-first 4s ease-in-out infinite;
   animation-play-state: paused;
 }
@@ -105,47 +110,13 @@ body::before {
   animation-name: dot-second;
 }
 .hero .dot-art {
-  inset: auto 0 0;
-  width: 100%;
   height: clamp(100px, 13vw, 170px);
-  aspect-ratio: auto;
   opacity: 0.6;
-  --art-mask: url("assets/dot-wave-a.svg");
-  --art-mask-next: url("assets/dot-wave-b.svg");
 }
-.hero .dot-art::before, .hero .dot-art::after {
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-#about {
-  --art-mask: linear-gradient(135deg, transparent 20%, #000 21%, #000 30%, transparent 31%, transparent 40%, #000 41%, transparent 70%);
-  --art-mask-next: linear-gradient(45deg, transparent 20%, #000 21%, #000 30%, transparent 31%, transparent 40%, #000 41%, transparent 70%);
-}
-#learn-more {
-  --art-mask: radial-gradient(circle at 35% 45%, #000 0, transparent 36%), radial-gradient(circle at 68% 55%, #000 0, transparent 36%);
-  --art-mask-next: radial-gradient(circle at 50% 32%, #000 0, transparent 28%), radial-gradient(circle at 34% 68%, #000 0, transparent 28%), radial-gradient(circle at 68% 68%, #000 0, transparent 28%);
-}
-#others {
-  --art-mask: radial-gradient(ellipse at 50% 100%, transparent 28%, #000 29%, transparent 37%, transparent 44%, #000 45%, transparent 54%, transparent 61%, #000 62%, transparent 72%);
-  --art-mask-next: radial-gradient(ellipse at 50% 0%, transparent 28%, #000 29%, transparent 37%, transparent 44%, #000 45%, transparent 54%, transparent 61%, #000 62%, transparent 72%);
-}
-#industry {
-  --art-mask: linear-gradient(45deg, transparent 29%, #000 30%, #000 40%, transparent 41%, transparent 48%, #000 49%, #000 59%, transparent 60%);
-  --art-mask-next: linear-gradient(135deg, transparent 29%, #000 30%, #000 40%, transparent 41%, transparent 48%, #000 49%, #000 59%, transparent 60%);
-}
-#community {
-  --art-mask: radial-gradient(circle at 28% 42%, #000 0, transparent 28%), radial-gradient(circle at 69% 35%, #000 0, transparent 28%), radial-gradient(circle at 50% 72%, #000 0, transparent 30%);
-  --art-mask-next: radial-gradient(circle at 50% 50%, transparent 15%, #000 16%, transparent 29%), radial-gradient(circle at 25% 35%, #000 0, transparent 21%), radial-gradient(circle at 75% 65%, #000 0, transparent 21%);
-}
-#development {
-  --art-mask: radial-gradient(ellipse at 50% 90%, transparent 20%, #000 21%, transparent 30%, transparent 38%, #000 39%, transparent 49%, transparent 57%, #000 58%, transparent 70%);
-  --art-mask-next: radial-gradient(ellipse at 50% 90%, transparent 28%, #000 29%, transparent 38%, transparent 46%, #000 47%, transparent 57%, transparent 65%, #000 66%, transparent 78%);
-}
-#next {
-  --art-mask: linear-gradient(135deg, transparent 30%, #000 31%, #000 40%, transparent 41%), linear-gradient(45deg, transparent 53%, #000 54%, #000 63%, transparent 64%);
-  --art-mask-next: linear-gradient(135deg, transparent 39%, #000 40%, #000 49%, transparent 50%), linear-gradient(45deg, transparent 44%, #000 45%, #000 54%, transparent 55%);
+#learn-more .dot-art, #industry .dot-art, #development .dot-art {
+  transform: scaleX(-1);
+  --art-mask: url("assets/dot-wave-b.svg");
+  --art-mask-next: url("assets/dot-wave-a.svg");
 }
 .dot-art-visible::before, .dot-art-visible::after { animation-play-state: running; }
 html.dot-art-hidden .dot-art-visible::before,
@@ -592,7 +563,7 @@ h1 { font-size: clamp(2.45rem, 4.7vw, 4rem); font-weight: 800; }
 @media (max-width: 760px) {
   .shell { width: min(calc(100% - 28px), var(--shell)); }
   .hero { padding-top: 3.2rem; }
-  .dot-art { width: min(42vw, 170px); opacity: 0.18; }
+  .dot-art { opacity: 0.26; }
   .hero-primary { grid-template-columns: 1fr; }
   .portrait-wrap, .profile-photo { width: 128px; height: auto; }
   .profile-photo { height: 128px; }
