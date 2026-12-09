@@ -95,7 +95,7 @@ body::before {
   background-size: 11px 11px;
   -webkit-mask-image: var(--art-mask);
   mask-image: var(--art-mask);
-  animation: dot-first 10s ease-in-out infinite;
+  animation: dot-first 4s ease-in-out infinite;
   animation-play-state: paused;
 }
 .dot-art::after {
@@ -105,12 +105,13 @@ body::before {
   animation-name: dot-second;
 }
 .hero .dot-art {
-  top: -1rem;
-  right: max(0px, calc((100% - var(--shell)) / 2 - 3rem));
-  width: min(40vw, 430px);
-  opacity: 0.48;
+  top: 0;
+  right: auto;
+  left: calc(50% - 100px);
+  width: 200px;
+  opacity: 0.72;
   --art-mask: radial-gradient(ellipse at 48% 48%, transparent 20%, #000 21%, #000 27%, transparent 28%, transparent 37%, #000 38%, transparent 55%);
-  --art-mask-next: radial-gradient(circle at 50% 50%, #000 0, transparent 15%, transparent 22%, #000 23%, transparent 35%, transparent 42%, #000 43%, transparent 56%);
+  --art-mask-next: linear-gradient(45deg, transparent 42%, #000 45%, #000 55%, transparent 58%), linear-gradient(-45deg, transparent 42%, #000 45%, #000 55%, transparent 58%);
 }
 #about {
   --art-mask: linear-gradient(135deg, transparent 20%, #000 21%, #000 30%, transparent 31%, transparent 40%, #000 41%, transparent 70%);
@@ -144,12 +145,12 @@ body::before {
 html.dot-art-hidden .dot-art-visible::before,
 html.dot-art-hidden .dot-art-visible::after { animation-play-state: paused; }
 @keyframes dot-first {
-  0%, 35%, 100% { opacity: 1; }
-  50%, 85% { opacity: 0; }
+  0%, 20%, 100% { opacity: 1; }
+  38%, 70% { opacity: 0; }
 }
 @keyframes dot-second {
-  0%, 35%, 100% { opacity: 0; }
-  50%, 85% { opacity: 1; }
+  0%, 20%, 100% { opacity: 0; }
+  38%, 70% { opacity: 1; }
 }
 
 img, svg { display: block; max-width: 100%; }
@@ -558,6 +559,7 @@ h1 { font-size: clamp(2.45rem, 4.7vw, 4rem); font-weight: 800; }
 .print-button:hover { border-color: var(--amber); background: rgba(245,158,11,0.08); }
 
 @media (max-width: 1060px) {
+  .hero .dot-art { left: auto; right: 0; }
   .nav { flex-wrap: wrap; padding-block: 0.7rem; }
   .nav-links {
     flex-basis: 100%;
@@ -586,7 +588,7 @@ h1 { font-size: clamp(2.45rem, 4.7vw, 4rem); font-weight: 800; }
   .shell { width: min(calc(100% - 28px), var(--shell)); }
   .hero { padding-top: 3.2rem; }
   .dot-art { width: min(42vw, 170px); opacity: 0.18; }
-  .hero .dot-art { width: min(60vw, 260px); opacity: 0.35; }
+  .hero .dot-art { width: min(60vw, 260px); opacity: 0.55; }
   .hero-primary { grid-template-columns: 1fr; }
   .portrait-wrap, .profile-photo { width: 128px; height: auto; }
   .profile-photo { height: 128px; }
