@@ -21,7 +21,7 @@ No framework or build step is required.
 - `assets/` — CV, headshot and talk evidence images
 
 The page is readable with JavaScript disabled. Interactive behaviour is progressive enhancement rather than a requirement for accessing content.
-Decorative dotted artwork stays still without JavaScript or when reduced motion is requested; its animation pauses offscreen and when the page is hidden.
+Decorative dotted artwork crossfades between patterns. It remains static without JavaScript or when reduced motion is requested, and pauses offscreen and when the page is hidden.
 
 ## Keyboard navigation
 

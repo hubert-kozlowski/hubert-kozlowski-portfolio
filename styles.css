@@ -86,12 +86,23 @@ body::before {
   aspect-ratio: 1;
   pointer-events: none;
   opacity: 0.24;
+}
+.dot-art::before, .dot-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background-image: radial-gradient(circle, var(--amber) 1.2px, transparent 1.6px);
   background-size: 11px 11px;
   -webkit-mask-image: var(--art-mask);
   mask-image: var(--art-mask);
-  animation: dot-drift 12s ease-in-out infinite alternate;
+  animation: dot-first 10s ease-in-out infinite;
   animation-play-state: paused;
+}
+.dot-art::after {
+  opacity: 0;
+  -webkit-mask-image: var(--art-mask-next);
+  mask-image: var(--art-mask-next);
+  animation-name: dot-second;
 }
 .hero .dot-art {
   top: -1rem;
@@ -99,19 +110,46 @@ body::before {
   width: min(40vw, 430px);
   opacity: 0.48;
   --art-mask: radial-gradient(ellipse at 48% 48%, transparent 20%, #000 21%, #000 27%, transparent 28%, transparent 37%, #000 38%, transparent 55%);
+  --art-mask-next: radial-gradient(circle at 50% 50%, #000 0, transparent 15%, transparent 22%, #000 23%, transparent 35%, transparent 42%, #000 43%, transparent 56%);
 }
-#about { --art-mask: linear-gradient(135deg, transparent 20%, #000 21%, #000 30%, transparent 31%, transparent 40%, #000 41%, transparent 70%); }
-#learn-more { --art-mask: radial-gradient(circle at 35% 45%, #000 0, transparent 36%), radial-gradient(circle at 68% 55%, #000 0, transparent 36%); }
-#others { --art-mask: radial-gradient(ellipse at 50% 100%, transparent 28%, #000 29%, transparent 37%, transparent 44%, #000 45%, transparent 54%, transparent 61%, #000 62%, transparent 72%); }
-#industry { --art-mask: linear-gradient(45deg, transparent 29%, #000 30%, #000 40%, transparent 41%, transparent 48%, #000 49%, #000 59%, transparent 60%); }
-#community { --art-mask: radial-gradient(circle at 28% 42%, #000 0, transparent 28%), radial-gradient(circle at 69% 35%, #000 0, transparent 28%), radial-gradient(circle at 50% 72%, #000 0, transparent 30%); }
-#development { --art-mask: radial-gradient(ellipse at 50% 90%, transparent 20%, #000 21%, transparent 30%, transparent 38%, #000 39%, transparent 49%, transparent 57%, #000 58%, transparent 70%); }
-#next { --art-mask: linear-gradient(135deg, transparent 30%, #000 31%, #000 40%, transparent 41%), linear-gradient(45deg, transparent 53%, #000 54%, #000 63%, transparent 64%); }
-.dot-art-visible { animation-play-state: running; }
-html.dot-art-hidden .dot-art-visible { animation-play-state: paused; }
-@keyframes dot-drift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-10px, 8px, 0); }
+#about {
+  --art-mask: linear-gradient(135deg, transparent 20%, #000 21%, #000 30%, transparent 31%, transparent 40%, #000 41%, transparent 70%);
+  --art-mask-next: linear-gradient(45deg, transparent 20%, #000 21%, #000 30%, transparent 31%, transparent 40%, #000 41%, transparent 70%);
+}
+#learn-more {
+  --art-mask: radial-gradient(circle at 35% 45%, #000 0, transparent 36%), radial-gradient(circle at 68% 55%, #000 0, transparent 36%);
+  --art-mask-next: radial-gradient(circle at 50% 32%, #000 0, transparent 28%), radial-gradient(circle at 34% 68%, #000 0, transparent 28%), radial-gradient(circle at 68% 68%, #000 0, transparent 28%);
+}
+#others {
+  --art-mask: radial-gradient(ellipse at 50% 100%, transparent 28%, #000 29%, transparent 37%, transparent 44%, #000 45%, transparent 54%, transparent 61%, #000 62%, transparent 72%);
+  --art-mask-next: radial-gradient(ellipse at 50% 0%, transparent 28%, #000 29%, transparent 37%, transparent 44%, #000 45%, transparent 54%, transparent 61%, #000 62%, transparent 72%);
+}
+#industry {
+  --art-mask: linear-gradient(45deg, transparent 29%, #000 30%, #000 40%, transparent 41%, transparent 48%, #000 49%, #000 59%, transparent 60%);
+  --art-mask-next: linear-gradient(135deg, transparent 29%, #000 30%, #000 40%, transparent 41%, transparent 48%, #000 49%, #000 59%, transparent 60%);
+}
+#community {
+  --art-mask: radial-gradient(circle at 28% 42%, #000 0, transparent 28%), radial-gradient(circle at 69% 35%, #000 0, transparent 28%), radial-gradient(circle at 50% 72%, #000 0, transparent 30%);
+  --art-mask-next: radial-gradient(circle at 50% 50%, transparent 15%, #000 16%, transparent 29%), radial-gradient(circle at 25% 35%, #000 0, transparent 21%), radial-gradient(circle at 75% 65%, #000 0, transparent 21%);
+}
+#development {
+  --art-mask: radial-gradient(ellipse at 50% 90%, transparent 20%, #000 21%, transparent 30%, transparent 38%, #000 39%, transparent 49%, transparent 57%, #000 58%, transparent 70%);
+  --art-mask-next: radial-gradient(ellipse at 50% 90%, transparent 28%, #000 29%, transparent 38%, transparent 46%, #000 47%, transparent 57%, transparent 65%, #000 66%, transparent 78%);
+}
+#next {
+  --art-mask: linear-gradient(135deg, transparent 30%, #000 31%, #000 40%, transparent 41%), linear-gradient(45deg, transparent 53%, #000 54%, #000 63%, transparent 64%);
+  --art-mask-next: linear-gradient(135deg, transparent 39%, #000 40%, #000 49%, transparent 50%), linear-gradient(45deg, transparent 44%, #000 45%, #000 54%, transparent 55%);
+}
+.dot-art-visible::before, .dot-art-visible::after { animation-play-state: running; }
+html.dot-art-hidden .dot-art-visible::before,
+html.dot-art-hidden .dot-art-visible::after { animation-play-state: paused; }
+@keyframes dot-first {
+  0%, 35%, 100% { opacity: 1; }
+  50%, 85% { opacity: 0; }
+}
+@keyframes dot-second {
+  0%, 35%, 100% { opacity: 0; }
+  50%, 85% { opacity: 1; }
 }
 
 img, svg { display: block; max-width: 100%; }
