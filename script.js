@@ -51,6 +51,22 @@ if ('IntersectionObserver' in window && sections.length) {
 
 if ('IntersectionObserver' in window) {
   const artElements = document.querySelectorAll('.dot-art');
+  const dotOrder = [0, 5, 2, 7, 3, 6, 1, 4];
+  artElements.forEach((art) => {
+    const layers = document.createDocumentFragment();
+    dotOrder.forEach((order, index) => {
+      for (const next of [false, true]) {
+        const layer = document.createElement('span');
+        layer.className = next ? 'dot-art-layer dot-art-layer-next' : 'dot-art-layer';
+        layer.style.setProperty('--dot-x', `${(index % 4) * 11}px`);
+        layer.style.setProperty('--dot-y', `${Math.floor(index / 4) * 11}px`);
+        layer.style.setProperty('--dot-delay', `${order * 0.22}s`);
+        layers.appendChild(layer);
+      }
+    });
+    art.appendChild(layers);
+    art.classList.add('dot-art-ready');
+  });
   const artObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       entry.target.classList.toggle('dot-art-visible', entry.isIntersecting);

@@ -88,11 +88,11 @@ body::before {
   --art-mask: url("assets/dot-wave-a.svg");
   --art-mask-next: url("assets/dot-wave-b.svg");
 }
-.dot-art::before, .dot-art::after {
+.dot-art::before, .dot-art-layer {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, var(--amber) 1.2px, transparent 1.6px);
+  background-image: radial-gradient(circle at 5.5px 5.5px, var(--amber) 1.2px, transparent 1.6px);
   background-size: 11px 11px;
   -webkit-mask-image: var(--art-mask);
   mask-image: var(--art-mask);
@@ -100,10 +100,16 @@ body::before {
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  animation: dot-first 4s ease-in-out infinite;
+}
+.dot-art-ready::before { display: none; }
+.dot-art-layer {
+  background-size: 44px 22px;
+  background-position: var(--dot-x) var(--dot-y);
+  animation: dot-first 6s linear infinite;
+  animation-delay: var(--dot-delay);
   animation-play-state: paused;
 }
-.dot-art::after {
+.dot-art-layer-next {
   opacity: 0;
   -webkit-mask-image: var(--art-mask-next);
   mask-image: var(--art-mask-next);
@@ -118,16 +124,16 @@ body::before {
   --art-mask: url("assets/dot-wave-b.svg");
   --art-mask-next: url("assets/dot-wave-a.svg");
 }
-.dot-art-visible::before, .dot-art-visible::after { animation-play-state: running; }
-html.dot-art-hidden .dot-art-visible::before,
-html.dot-art-hidden .dot-art-visible::after { animation-play-state: paused; }
+.dot-art-visible .dot-art-layer { animation-play-state: running; }
+html.dot-art-hidden .dot-art-layer { animation-play-state: paused; }
 @keyframes dot-first {
   0%, 20%, 100% { opacity: 1; }
-  38%, 70% { opacity: 0; }
+  23%, 68% { opacity: 0; }
+  71% { opacity: 1; }
 }
 @keyframes dot-second {
-  0%, 20%, 100% { opacity: 0; }
-  38%, 70% { opacity: 1; }
+  0%, 24%, 68%, 100% { opacity: 0; }
+  27%, 65% { opacity: 1; }
 }
 
 img, svg { display: block; max-width: 100%; }
@@ -584,6 +590,8 @@ h1 { font-size: clamp(2.45rem, 4.7vw, 4rem); font-weight: 800; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  .dot-art-ready::before { display: block; }
+  .dot-art-layer { display: none; }
 }
 
 @page { margin: 14mm; }
