@@ -36,18 +36,18 @@ const sections = sectionLinks
   .map((link) => document.querySelector(link.getAttribute('href')))
   .filter(Boolean);
 
-if ('IntersectionObserver' in window && sections.length) {
-  const byId = new Map(sectionLinks.map((link) => [link.getAttribute('href').slice(1), link]));
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-    sectionLinks.forEach((link) => link.classList.remove('active'));
-    byId.get(visible.target.id)?.classList.add('active');
-  }, { rootMargin: '-20% 0px -62% 0px', threshold: [0.01, 0.15, 0.35] });
-  sections.forEach((section) => observer.observe(section));
+// Track the section under the header, including when several short rows are visible.
+function highlightSection() {
+  const current = sections.findLast(section => section.getBoundingClientRect().top <= 110);
+  sectionLinks.forEach(link => {
+    const active = link.hash === '#' + current?.id;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
 }
+window.addEventListener('scroll', highlightSection, { passive: true });
+window.addEventListener('resize', highlightSection);
 
 if ('IntersectionObserver' in window) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -230,6 +230,10 @@ for (const section of document.querySelectorAll('.module-section:not(#about)')) 
   button.type = 'button';
   button.className = 'section-toggle';
   button.textContent = title.textContent;
+  const icon = document.createElement('span');
+  icon.className = 'toggle-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  button.append(icon);
   content.id = section.id + '-content';
   button.setAttribute('aria-controls', content.id);
   title.replaceChildren(button);
@@ -242,6 +246,7 @@ for (const section of document.querySelectorAll('.module-section:not(#about)')) 
   button.addEventListener('click', () => {
     const opening = section.classList.contains('collapsed');
     expand(opening);
+    highlightSection();
     if (!opening && section.getBoundingClientRect().top < 0) section.scrollIntoView();
   });
   disclosures.set('#' + section.id, expand);
@@ -253,3 +258,4 @@ document.addEventListener('click', (event) => {
   if (link) disclosures.get(link.hash)?.(true);
 });
 window.addEventListener('hashchange', () => disclosures.get(location.hash)?.(true));
+highlightSection();
