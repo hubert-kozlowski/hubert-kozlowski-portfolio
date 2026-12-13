@@ -1,30 +1,22 @@
-# Portfolio content to complete
+# Careers Lab submission checklist
 
-The unfinished sections are visible without editorial prompts. All locations below refer to `index.html`.
+The brief gives 13 December as the deadline and lists a 5% penalty per late day.
 
-## Career Connect
+## Missing evidence and reflection
 
-Add 200–300 words to the `#industry` section based on your experience:
+- [ ] **Development** — Confirm whether the toolkit dashboard counts for the Library Skills Programme. Both supplied screenshots have separate entries and reflections. If the programme is a distinct activity, include its own completion record.
+- [ ] **Industry** — Add your Career Connect experience alongside Tines unless your lecturer approved a substitute. Cover expectations, a memorable interaction, what you learned about employers or residencies and your follow-up. If you missed the event, ask which alternative is accepted.
 
-- What you expected before the event, which employers or roles interested you, and how prepared you felt.
-- What you learned about employer expectations, residencies, recruitment or valued skills.
-- A conversation that stood out, what was said and why it mattered.
-- What you will do as a result, such as following up, preparing a project demo or researching a residency.
+## Final review
 
-## Development activities
+- [x] Toolkit dashboard and quiz result included in Development.
+- [x] LinkedIn link, three values, four industry reflections, community evidence, four dated goals and seven annotated resources included.
+- [ ] Check the drafted library skills and quiz reflections, Tines account and other first-person statements against your experience. Give the mentoring goal a measurable target you can commit to.
+- [ ] Edit for the recommended 1,500–2,000 words, excluding evidence, links, images, CV and appendices. Keep all four industry reflections.
+- [ ] Verify the signed plagiarism declaration and AI declaration, including every tool and purpose. Keep prompts and responses for the academic year. Check whether the student ID can be confined to the private PDF before publishing.
 
-Complete the existing entries in the `.trace-timeline` inside `#development`:
+## Submit
 
-- **Library Skills Programme:** add the completion date and certificate or screenshot, plus a short reflection on researching, evaluating sources or academic integrity.
-- **Assignment Toolkit:** add the completion date and certificate or screenshot, plus a short reflection on how it changed your approach to planning, structuring or referencing assignments.
-
-Only claim completion or add evidence that reflects your actual experience.
-
-## Review existing content
-
-- **Values (`#learn-more`):** check that the three values reflect your own voice and experience.
-- **Lessons (`#others`):** review the remaining talk and panel reflections for accuracy.
-- **Next steps (`#next`):** adjust the proposed goals, actions and dates to commitments you actually want to make.
-- **All reflections:** make sure the details are accurate, specific and in your own voice. Add supporting images or screenshots only where useful and permitted.
-- **Declarations:** verify the plagiarism and AI-use statements accurately reflect your work before submission.
-- Print or save the finished site as a PDF and check that the archive copy is readable.
+- [ ] Publish the final website and check its URL and LinkedIn link while signed out.
+- [ ] Submit the website URL via Microsoft Form.
+- [ ] Export a fresh PDF after edits, check all sections and images, and upload it to Brightspace.

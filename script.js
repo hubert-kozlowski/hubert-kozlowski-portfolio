@@ -220,3 +220,36 @@ function printPage() {
   window.print();
 }
 document.querySelector('#print-page')?.addEventListener('click', printPage);
+
+// Keep About visible and the remaining sections readable without JavaScript.
+const disclosures = new Map();
+for (const section of document.querySelectorAll('.module-section:not(#about)')) {
+  const title = section.querySelector('h2');
+  const content = section.querySelector('.module-content');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'section-toggle';
+  button.textContent = title.textContent;
+  content.id = section.id + '-content';
+  button.setAttribute('aria-controls', content.id);
+  title.replaceChildren(button);
+
+  function expand(open) {
+    section.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', String(open));
+  }
+
+  button.addEventListener('click', () => {
+    const opening = section.classList.contains('collapsed');
+    expand(opening);
+    if (!opening && section.getBoundingClientRect().top < 0) section.scrollIntoView();
+  });
+  disclosures.set('#' + section.id, expand);
+  expand(location.hash === '#' + section.id);
+}
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) disclosures.get(link.hash)?.(true);
+});
+window.addEventListener('hashchange', () => disclosures.get(location.hash)?.(true));
