@@ -2,16 +2,16 @@
 
 The brief gives 13 December as the deadline and lists a 5% penalty per late day.
 
-## Missing evidence and reflection
+## Evidence and reflection
 
-- [ ] **Development** — Confirm whether the toolkit dashboard counts for the Library Skills Programme. Both supplied screenshots have separate entries and reflections. If the programme is a distinct activity, include its own completion record.
-- [ ] **Industry** — Add your Career Connect experience alongside Tines unless your lecturer approved a substitute. Cover expectations, a memorable interaction, what you learned about employers or residencies and your follow-up. If you missed the event, ask which alternative is accepted.
+- [x] **Industry** — Career Connect was the Tines × ISE Hackathon. The reflection covers the challenge, the hosts’ experiences, autonomy on residency and questions for employers.
+- [ ] **Development** — Check that the Library Skills Programme is identifiable in the evidence. The dashboard and quiz both show the Assignment Toolkit title. If the dashboard is the programme record, label it accordingly. Otherwise add the programme completion record.
 
 ## Final review
 
 - [x] Toolkit dashboard and quiz result included in Development.
-- [x] LinkedIn link, three values, four industry reflections, community evidence, four dated goals and seven annotated resources included.
-- [ ] Check the drafted library skills and quiz reflections, Tines account and other first-person statements against your experience. Give the mentoring goal a measurable target you can commit to.
+- [x] LinkedIn link, three values, four industry reflections, community evidence, four dated goals including the Hoplite hackathon by 28 February 2027, and seven annotated resources included.
+- [ ] Check the drafted toolkit reflection, Tines account and other first-person statements against your experience.
 - [ ] Edit for the recommended 1,500–2,000 words, excluding evidence, links, images, CV and appendices. Keep all four industry reflections.
 - [ ] Verify the signed plagiarism declaration and AI declaration, including every tool and purpose. Keep prompts and responses for the academic year. Check whether the student ID can be confined to the private PDF before publishing.
 
