@@ -1,6 +1,6 @@
 # Hubert Kozlowski — Professional Portfolio
 
-Static portfolio website for the Immersive Software Engineering Careers Lab assignment. The design is a wider editorial interpretation of Hubert's personal site: a system light/dark theme, amber accents, system typography, evidence-led reflection layouts and a print-friendly archive mode.
+Static portfolio website for the Immersive Software Engineering Careers Lab assignment. The design is a wider editorial interpretation of Hubert's personal site: a system light/dark theme, periwinkle accents, system typography, evidence-led reflection layouts and a print-friendly archive mode.
 
 ## Run locally
 
